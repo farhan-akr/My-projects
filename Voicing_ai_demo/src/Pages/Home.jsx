@@ -4,7 +4,7 @@ const Home = () => {
   return (
     <div>
       <div>
-        <main className="max-w-screen-xl mx-auto px-4">
+        <main className="max-w-screen mx-auto px-4 ">
           <h1 className="text-center font-(family-name:--font-kumbhsans) font-semibold mt-30 text-7xl text-heading-black">
             Enterprise Grade Voice{" "}
             <span className="ai-agent text-gradient">AI Agents.</span> <br />
@@ -45,6 +45,50 @@ const Home = () => {
               tailored to meet the unique <br /> nuances and requirements of
               every industry.
             </p>
+          </div>
+
+          <div className="text-center mt-18">
+            <h3 className="font-(family-name:--font-kumbhsans) font-semibold text-5xl text-heading-black">
+              Safe, Private and Secure <br /> On-Prem Deployments.
+            </h3>
+            <p className="mt-6 opacity-50 text-[18px]">
+              Voicing AI agents are designed with the highest commitment to
+              trust, security, and compliance.
+            </p>
+
+            <div className=" flex mt-20 gap-5 justify-center font-(family-name:--font-kumbhsans) font-semibold text-[18px]">
+              <p className="border border-[#D3D3D3] rounded-3xl px-15 py-5  bg-[#FFFFFF]">
+                SOC 2 Type 2 compliance
+              </p>
+              <p className="border border-[#D3D3D3] rounded-3xl px-15 py-5 bg-[#FFFFFF]">
+                SAML SSO & SCIM
+              </p>
+              <p className="border border-[#D3D3D3] rounded-3xl px-15 py-5 bg-[#FFFFFF]">
+                HIPPA compliance
+              </p>
+              <p className="border border-[#D3D3D3] rounded-3xl px-15 py-5 bg-[#FFFFFF]">
+                On premise deployments
+              </p>
+            </div>
+
+            <div className="mt-25 bg-white py-5">
+              <h3 className="font-(family-name:--font-kumbhsans) font-semibold text-5xl text-heading-black">
+                Voices. Indistinguishable from Humans.{" "}
+              </h3>
+              <p className="mt-6 opacity-50 text-[18px]">
+                Pushing the Status Quo of Realism & Fidelity for Incredible
+                Interaction Experience.
+              </p>
+            </div>
+
+            <div className="mt-25 bg-white py-5">
+              <h3 className="font-(family-name:--font-kumbhsans) font-semibold text-5xl text-heading-black">
+                A Use case for every industry.{" "}
+              </h3>
+              <p className="mt-6 opacity-50 text-[18px]">
+                One Platform, Endless Possibilities.
+              </p>
+            </div>
           </div>
         </main>
       </div>
