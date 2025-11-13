@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import health from "../assets/health.png";
 import insurance from "../assets/insurance.png";
 import retail from "../assets/shop.jpg";
@@ -7,6 +7,31 @@ import airline from "../assets/airline.jpg";
 import logistics from "../assets/logistics.png";
 
 const Home = () => {
+  const socketRef = useRef(null);
+  const [openWidget, setopenwidget] = useState(false);
+  const [message, setmessage] = useState([]);
+  const handleConnect = () => {
+    socketRef.current = new WebSocket("wss://ws.ifelse.io");
+
+    socketRef.current.onopen = () => {
+      console.log("connected");
+      socketRef.current.send("hello from client");
+    };
+
+    socketRef.current.onmessage = (event) => {
+      console.log("message:", event.data);
+      setmessage((prev) => [...prev, event.data]);
+    };
+
+    socketRef.current.onerror = (err) => {
+      console.error("socket error:", err);
+    };
+
+    socketRef.current.onclose = () => {
+      console.log("closed");
+    };
+  };
+
   const industries = [
     {
       name: "Healthcare",
@@ -84,12 +109,17 @@ const Home = () => {
               Automate Customer Calls and Take Actions.
             </p>{" "}
           </div>
-
           <div className="mt-7 flex justify-center gap-4">
             <button className="font-(family-name:--font-inter) bg-voicing-ai-blue px-4 py-2.5 font-medium rounded-xl text-base  text-white cursor-pointer">
               Book a Demo
             </button>
-            <button className="font-(family-name:--font-inter)  bg-white border border-solid border-[#aaaaaa] rounded-xl  text-base px-4 py-2.5 cursor-pointer">
+            <button
+              onClick={() => {
+                handleConnect();
+                setopenwidget(true);
+              }}
+              className="font-(family-name:--font-inter)  bg-white border border-solid border-[#aaaaaa] rounded-xl  text-base px-4 py-2.5 cursor-pointer"
+            >
               Talk to Sales
             </button>
           </div>
@@ -104,7 +134,6 @@ const Home = () => {
               Proprietary Large Action Models to Take Actions 10X Faster.
             </p>
           </div>
-
           <div className="mt-15 text-center">
             <h1 className="font-(family-name:--font-kumbhsans) font-semibold text-5xl text-heading-black">
               Built For Specific Enterprise Needs.
@@ -115,7 +144,6 @@ const Home = () => {
               every industry.
             </p>
           </div>
-
           <div className="text-center mt-18">
             <h3 className="font-(family-name:--font-kumbhsans) font-semibold text-5xl text-heading-black">
               Safe, Private and Secure <br /> On-Prem Deployments.
@@ -125,7 +153,6 @@ const Home = () => {
               trust, security, and compliance.
             </p>
           </div>
-
           <div className=" flex mt-20 gap-5 justify-center font-(family-name:--font-kumbhsans) font-semibold text-[18px]">
             <p className="border border-[#D3D3D3] rounded-3xl px-15 py-5  bg-[#FFFFFF]">
               SOC 2 Type 2 compliance
@@ -140,7 +167,6 @@ const Home = () => {
               On premise deployments
             </p>
           </div>
-
           <div className="text-center mt-25 bg-white py-5">
             <h3 className="font-(family-name:--font-kumbhsans) font-semibold text-5xl text-heading-black">
               Voices. Indistinguishable from Humans.{" "}
@@ -150,7 +176,6 @@ const Home = () => {
               Interaction Experience.
             </p>
           </div>
-
           <div className="text-center mt-25 bg-white py-5">
             <h3 className="font-(family-name:--font-kumbhsans) font-semibold text-5xl text-heading-black">
               A Use case for every industry.{" "}
@@ -159,7 +184,6 @@ const Home = () => {
               One Platform, Endless Possibilities.
             </p>
           </div>
-
           {/* card sections */}
           <div className="flex justify-center gap-6 mt-15">
             {industries.map((item) => (
@@ -190,6 +214,25 @@ const Home = () => {
                 <p className="font-medium opacity-50">
                   {isSelected.description.para2}
                 </p>
+              </div>
+            </div>
+          )}
+
+          {openWidget && (
+            <div className="fixed bottom-6 right-6 w-80 rounded-xl h-96 flex flex-col border border-gray-300 bg-white">
+              <div className="flex justify-between items-center px-4 py-2 bg-voicing-ai-blue text-white rounded-t-xl">
+                <p className="font-semibold">Sales Assistant</p>
+                <button onClick={() => setopenwidget(false)}>X</button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto p-3 space-y-2">
+                {message.length === 0 && <p>Connecting...</p>}
+
+                {message.map((msg, i) => (
+                  <div key={i} className="bg-gray-100 p-2 rounded">
+                    {msg}
+                  </div>
+                ))}
               </div>
             </div>
           )}
