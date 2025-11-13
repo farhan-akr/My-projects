@@ -2,9 +2,15 @@ import React, { useState } from "react";
 
 const Login = ({ onClose }) => {
   return (
-    <div className="fixed min-h-screen inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center z-50">
+    <div
+      className="fixed min-h-screen inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center z-50"
+      onClick={onClose}
+    >
       {/*Modal box/ login  */}
-      <div className="bg-white p-8 rounded-2xl shadow-lg w-[400px] relative ">
+      <div
+        className="bg-white p-8 rounded-2xl shadow-lg w-[400px] relative "
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           onClick={onClose}
           className="absolute top-2 cursor-pointer right-4 text-gray-500 hover:text-gray-800"
