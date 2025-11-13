@@ -222,7 +222,12 @@ const Home = () => {
             <div className="fixed bottom-6 right-6 w-80 rounded-xl h-96 flex flex-col border border-gray-300 bg-white">
               <div className="flex justify-between items-center px-4 py-2 bg-voicing-ai-blue text-white rounded-t-xl">
                 <p className="font-semibold">Sales Assistant</p>
-                <button onClick={() => setopenwidget(false)}>X</button>
+                <button
+                  className="cursor-pointer"
+                  onClick={() => setopenwidget(false)}
+                >
+                  X
+                </button>
               </div>
 
               <div className="flex-1 overflow-y-auto p-3 space-y-2">
